@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Астрологика - Стратегия, контент-план и запуск 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080c1c;
+      --bg-card: #101730;
+      --bg-card-2: #151e3d;
+      --border: rgba(217, 179, 108, 0.22);
+      --border-soft: rgba(207, 216, 227, 0.12);
+      --gold: #d9b36c;
+      --gold-light: #f1d79e;
+      --ink: #eef2f8;
+      --ink-soft: #a9b5cc;
+      --accent-green: #4ade80;
+      --accent-amber: #fbbf24;
+      --accent-red: #f87171;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(90% 45% at 50% 0%, rgba(36, 56, 118, 0.42), transparent 70%), var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(217, 179, 108, 0.12);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1, h2, h3 {
+      font-family: 'Prata', serif;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    h1 span { color: var(--gold-light); }
+    .lead {
+      color: var(--ink-soft);
+      font-size: 17px;
+      max-width: 780px;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    .nav a:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-size: clamp(22px, 3.6vw, 32px);
+      margin-bottom: 10px;
+      color: var(--gold-light);
+    }
+    .sec-sub {
+      color: var(--ink-soft);
+      margin-bottom: 26px;
+      max-width: 780px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card.gold {
+      border-color: var(--border);
+      background: linear-gradient(165deg, rgba(217, 179, 108, 0.08), rgba(16, 23, 48, 0.95));
+    }
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .card p, .card li {
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+    .card ul, .card ol {
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .badge.ok { background: rgba(74, 222, 128, 0.14); color: var(--accent-green); }
+    .badge.warn { background: rgba(251, 191, 36, 0.14); color: var(--accent-amber); }
+    .badge.todo { background: rgba(248, 113, 113, 0.14); color: var(--accent-red); }
+    .link-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+    .link-box a.btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #080c1c;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .funnel-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    @media (max-width: 820px) {
+      .funnel-row { grid-template-columns: 1fr; }
+    }
+    .step-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .step-num {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .step-box b { display: block; margin-bottom: 6px; color: var(--ink); }
+    .step-box span { font-size: 14px; color: var(--ink-soft); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      cursor: pointer;
+      background: var(--bg-card);
+      color: var(--ink-soft);
+      border: 1px solid var(--border-soft);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: rgba(217, 179, 108, 0.16);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Table */
+    .tbl-wrap { overflow-x: auto; margin-top: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      font-size: 14px;
+    }
+    th {
+      background: var(--bg-card-2);
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    td { color: var(--ink-soft); }
+    td b { color: var(--ink); }
+
+    /* Script cards */
+    .script-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .script-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .script-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: rgba(217, 179, 108, 0.14);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .script-body {
+      background: rgba(8, 12, 28, 0.65);
+      border-left: 3px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    /* Reels headlines */
+    .hl-list { display: grid; gap: 12px; }
+    .hl-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: grid;
+      gap: 6px;
+    }
+    .hl-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    .hl-meta span {
+      background: var(--bg-card-2);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .hl-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .hl-cta {
+      font-size: 13.5px;
+      color: var(--gold);
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Астрологика · Ольга Прядко · Декабрь 2026 - Январь 2027</div>
+    <h1>Стратегия воронки <span>«Твой 2027»</span>, контент-план и запуск в январе</h1>
+    <p class="lead">Рабочая карта проекта: что уже сделано в новом лид-магните, как подключить бота с оплатой 1 сферы через GetCourse и клуба через Tribute, система контента для двух Telegram-каналов, заголовки Reels под лид-магнит и план сборки карманного хорарного астролога на январские праздники</p>
+    <nav class="nav">
+      <a href="#lead-magnet">1. Лид-магнит и бот</a>
+      <a href="#tg-plan">2. Контент-план Telegram</a>
+      <a href="#scripts">3. Тексты кружочков и голосовых</a>
+      <a href="#reels">4. Заголовки Reels</a>
+      <a href="#january">5. План на январские</a>
+      <a href="#olga-ask">6. Что запросить у Ольги</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- БЛОК 1: ЛИД-МАГНИТ И БОТ -->
+  <section id="lead-magnet">
+    <h2>1. Новый лид-магнит и архитектура бота</h2>
+    <p class="sec-sub">Статус обновлённого калькулятора «Секретная Астрологика 2027» и схема двух путей оплаты: разовая сфера за 450 ₽ и клуб за 990 ₽</p>
+
+    <div class="link-box">
+      <div>
+        <div style="font-size:13px;color:var(--gold);font-weight:600;">ЖИВАЯ ССЫЛКА НА ЛИД-МАГНИТ</div>
+        <div style="font-size:16px;font-weight:600;word-break:break-all;">https://kursk-24.github.io/sekretnaya-2027/</div>
+      </div>
+      <a class="btn" href="https://kursk-24.github.io/sekretnaya-2027/" target="_blank" rel="noopener">Открыть калькулятор</a>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card">
+        <span class="badge ok">Сделано на странице</span>
+        <h3>Что уже работает в sekretnaya-2027</h3>
+        <ul>
+          <li><b>Первый экран (принят 08.12):</b> кольцо 12 месяцев 2027 года под инеем с замком, динамическая метка текущего месяца («Декабрь 2026 · сейчас», с 25-го числа открывается январь), форма даты рождения</li>
+          <li><b>Бесплатный разбор месяца:</b> расчёт по знаку Солнца на 4 сферы (Деньги, Отношения, Карьера и дело, Здоровье), по 3 конкретные даты и микродействию + мост в личный 2027</li>
+          <li><b>Блок тарифов:</b> выбор 1, 2 или 3 сфер (450 / 750 / 890 ₽) и отдельная карточка «Все 4 сферы + клуб за 990 ₽»</li>
+          <li><b>Deep-link в бота:</b> кнопки уже передают выбранные сферы и дату рождения в <code>@Zakritiy_MK_bot</code> (<code>?start=god27_1_d_14081986</code> или <code>?start=god27_klub_14081986</code>)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge todo">Осталось доделать</span>
+        <h3>Что нужно для запуска продаж</h3>
+        <ul>
+          <li><b>Собрать сценарий в BotHelp:</b> ветка <code>god27_...</code> внутри <code>@Zakritiy_MK_bot</code> ещё не настроена</li>
+          <li><b>Подключить приём оплаты и выдачу PDF:</b> развести 1-3 сферы (GetCourse) и клуб (Tribute / GetCourse)</li>
+          <li><b>Движок и тексты годового PDF:</b> собрать генератор PDF на 2027 год с толкованиями Ольги по 4 сферам</li>
+          <li><b>Яндекс Метрика:</b> вставить рабочий ID счётчика на страницу (сейчас <code>YM_ID = 0</code>), чтобы видеть конверсию каждого шага</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="funnel-row">
+      <div class="step-box">
+        <div class="step-num">Шаг 1 · Вход</div>
+        <b>Reels + Telegram</b>
+        <span>Кодовое слово / ссылка ведут на бесплатный расчёт текущего месяца в калькуляторе</span>
+      </div>
+      <div class="step-box">
+        <div class="step-num">Шаг 2 · Польза</div>
+        <b>Месяц бесплатно</b>
+        <span>Человек видит 4 сферы на текущий месяц и упирается в замок на 2027 год</span>
+      </div>
+      <div class="step-box">
+        <div class="step-num">Шаг 3 · Выбор в боте</div>
+        <b>450 ₽ vs 990 ₽</b>
+        <span>Бот спрашивает время и город рождения и даёт две понятные кнопки оплаты</span>
+      </div>
+      <div class="step-box">
+        <div class="step-num">Шаг 4 · Выдача</div>
+        <b>PDF + дожим</b>
+        <span>После оплаты бот шлёт готовый PDF. Если не оплатил за 24 часа - мягкий дожим</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card gold">
+        <span class="badge ok">Путь А · Схема как у Смирновой</span>
+        <h3>1-3 сферы (450 / 750 / 890 ₽) через GetCourse</h3>
+        <p style="margin-bottom:10px;">Здесь работает механика автовыдачи, аналогичная проекту Оксаны Смирновой:</p>
+        <ul>
+          <li>В боте человек вводит время и город рождения (дата уже пришла из ссылки)</li>
+          <li>Бот даёт ссылку на оплату нужного тарифа в GetCourse</li>
+          <li>После оплаты GetCourse отправляет сигнал (вебхук) в наше облако (или BotHelp проверяет оплату заказа)</li>
+          <li>Облако генерирует персональный PDF по выбранным сферам и отправляет его ботом в Telegram</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <span class="badge warn">Путь Б · Ограничение Tribute</span>
+        <h3>Клуб + все 4 сферы (990 ₽) через Tribute</h3>
+        <p style="margin-bottom:10px;">Прямая копия схемы Смирновой с Tribute не сработает по двум причинам:</p>
+        <ul>
+          <li><b>Нет связи с анкетой:</b> Tribute принимает оплату внутри <code>@tribute</code> и добавляет в канал, но не знает дату/время рождения из BotHelp</li>
+          <li><b>Риск триала 24 часа:</b> если в Tribute включены «24 часа бесплатно», нельзя отдавать годовой PDF сразу при входе - человек скачает файл и отменит подписку</li>
+          <li><b>Два рабочих решения:</b> (1) выключить 24 ч в Tribute и связать Tribute Webhook API с ботом по <code>telegram_id</code>, либо (2) принимать 990 ₽ («4 сферы + 1 месяц клуба») через GetCourse с выдачей PDF и одноразовой инвайт-ссылки в клуб</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 2: КОНТЕНТ-ПЛАН TELEGRAM -->
+  <section id="tg-plan">
+    <h2>2. Контент-план Telegram: Основной канал и Клуб</h2>
+    <p class="sec-sub">Разные роли, разная глубина и разные форматы. Ольга записывает кружочки и голосовые заранее пачкой на неделю (за 20-30 минут по готовым текстам ниже)</p>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card">
+        <h3>Основной канал (охваты и перелив)</h3>
+        <ul>
+          <li><b>Цель:</b> прогревать к личному прогнозу, показывать точность астрологии через бытовые сцены, переводить в лид-магнит <code>sekretnaya-2027</code> и клуб</li>
+          <li><b>Правило границы:</b> даём зацепку, «что происходит и почему», но не отдаём клубные практики и полные разборы бесплатно</li>
+          <li><b>Форматы недели:</b> 3 текстовых поста + 2 кружочка + 1 голосовое + выходной лёгкий интерактив</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Клуб «Секретная Астрологика» (удержание)</h3>
+        <ul>
+          <li><b>Цель:</b> давать глубину, прикладные действия, разборы карт участниц и уроки «Сам себе астролог», чтобы люди оставались на месяцы</li>
+          <li><b>Правило подачи:</b> никаких продающих «дожимов» внутри клуба, фокус на пользе и ощущении закрытого круга</li>
+          <li><b>Форматы недели:</b> 2 глубоких разбора/урока + 2 утренних кружочка + 2 голосовых с разборами карт и практикой</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab(event, 'tab-main')">Основной канал (неделя)</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-club')">Клуб «Секретная Астрологика» (неделя)</button>
+    </div>
+
+    <div id="tab-main" class="tab-panel active">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>День</th>
+              <th>Формат</th>
+              <th>Структура и тема</th>
+              <th>Куда ведёт (CTA)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Пн</b></td>
+              <td>Кружочек 45 сек + короткий текст</td>
+              <td><b>Настройка недели:</b> 1-2 главных транзита недели простым языком (где не спорить, где просить деньги/повышение)</td>
+              <td>Ссылка на бесплатный месяц в <code>sekretnaya-2027</code></td>
+            </tr>
+            <tr>
+              <td><b>Вт</b></td>
+              <td>Пост (Хук - Конкретика - Вывод)</td>
+              <td><b>Разбор ошибки:</b> почему «общие гороскопы по знаку» не работают в решениях о деньгах и переезде, реальный пример из практики</td>
+              <td>Мягкий мост в личный расчёт 2027 (1 сфера за 450 ₽)</td>
+            </tr>
+            <tr>
+              <td><b>Ср</b></td>
+              <td>Голосовое 3 мин + 3 буллета под ним</td>
+              <td><b>Кейс без спойлера:</b> история клиентки/участницы, которая вовремя увидела период и сберегла крупную сумму или отношения</td>
+              <td>Вопрос в комментарии + ссылка на калькулятор</td>
+            </tr>
+            <tr>
+              <td><b>Чт</b></td>
+              <td>Пост (PAS: Проблема - Усиление - Решение)</td>
+              <td><b>Бытовая сцена:</b> «ощущение, что упираешься в стену, хотя делаешь всё правильно» - как на это влияют личные транзиты месяца</td>
+              <td>Вход в калькулятор месяца (бесплатно)</td>
+            </tr>
+            <tr>
+              <td><b>Пт</b></td>
+              <td>Кружочек 60 сек + пост-анонс</td>
+              <td><b>Закулисье клуба:</b> что разбирали на этой неделе в «Секретной Астрологике» (тема без выдачи самой методики)</td>
+              <td>Приглашение в клуб за 990 ₽ (+ все 4 сферы 2027)</td>
+            </tr>
+            <tr>
+              <td><b>Сб / Вс</b></td>
+              <td>Интерактив / мини-хорар</td>
+              <td><b>Вопрос выходного дня:</b> короткий бытовой опрос или разбор одного вопроса подписчицы с приглашением проверить свой 2027</td>
+              <td>Вовлечение в комментарии + ссылка на лид-магнит</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-club" class="tab-panel">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>День</th>
+              <th>Формат</th>
+              <th>Содержание и ценность</th>
+              <th>Механика участия</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Пн</b></td>
+              <td>Голосовое 4 мин + конспект</td>
+              <td><b>Карта недели для своих:</b> точные дни и часы недели, на что ставить важные разговоры и платежи, а когда лучше промолчать</td>
+              <td>Участницы пишут в комментариях свой главный план недели</td>
+            </tr>
+            <tr>
+              <td><b>Вт</b></td>
+              <td>Урок «Сам себе астролог» (пост/видео)</td>
+              <td><b>Очередной шаг мини-курса:</b> как самой посмотреть в карте сферу денег / отношений / здоровья без сложных терминов</td>
+              <td>Домашнее мини-задание: найти у себя в карте 1 показатель и написать в чат</td>
+            </tr>
+            <tr>
+              <td><b>Ср</b></td>
+              <td>Кружочек 45 сек</td>
+              <td><b>Середина недели и обратная связь:</b> короткий ответ на 2-3 вопроса из комментариев ко вторнику</td>
+              <td>Поддержка ритма, ощущение живого присутствия Ольги</td>
+            </tr>
+            <tr>
+              <td><b>Чт</b></td>
+              <td>Голосовое 3-5 мин + скрин карты</td>
+              <td><b>Живой хорарный разбор:</b> разбор вопроса одной из участниц клуба (с датой/временем/городом и логикой ответа)</td>
+              <td>Сбор нового вопроса на следующую неделю</td>
+            </tr>
+            <tr>
+              <td><b>Пт</b></td>
+              <td>Пост-практика</td>
+              <td><b>Практика выходного дня / ритуал без магии:</b> конкретное действие на гармонизацию сферы (Венера / Сатурн / Луна)</td>
+              <td>Отчёт в комментариях одним предложением</td>
+            </tr>
+            <tr>
+              <td><b>Вс</b></td>
+              <td>Кружочек 30-45 сек</td>
+              <td><b>Тёплый итог недели:</b> что сработало у участниц, анонс темы следующей недели</td>
+              <td>Сбор обратной связи и скринов отзывов для лендинга</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 3: ТЕКСТЫ ДЛЯ КРУЖОЧКОВ И ГОЛОСОВЫХ -->
+  <section id="scripts">
+    <h2>3. Готовые тексты для кружочков и голосовых (Ольге на запись)</h2>
+    <p class="sec-sub">Ольга может записать эти заготовки пачкой за один присест. Формулировки живые, разговорные, без терминологического перегруза</p>
+
+    <h3 style="margin-bottom:14px;color:var(--gold-light);">Для основного Telegram-канала</h3>
+
+    <div class="script-card">
+      <div class="script-head">
+        <b>Кружочек 1 · Настройка недели (45 сек)</b>
+        <span class="script-tag">Основной канал · Пн</span>
+      </div>
+      <div class="script-body">Девочки, привет! Начинаем неделю, и сразу предупреждаю: с понедельника по среду фон такой, что хочется всё бросить, переспорить всех или срочно потратить деньги на эмоциях. Не надо. Это не вы «сломались» и не мир против вас - просто сейчас такой аспект, который проверяет выдержку.
+
+Главное правило до четверга: не подписывайте бумаги впопыхах и не выясняйте отношения на ночь глядя. А вот чтобы не гадать вслепую, какие дни в этом месяце для вас лично удачные, а когда лучше притормозить - забирайте бесплатный разбор на текущий месяц по ссылке ниже. Там прямо по датам всё видно</div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-head">
+        <b>Кружочек 2 · Закулисье клуба (50 сек)</b>
+        <span class="script-tag">Основной канал · Пт</span>
+      </div>
+      <div class="script-body">Только что закончила записывать разбор для нашего закрытого клуба «Секретная Астрологика». И знаете, о чём подумала? Вот мы часто идём к астрологу, когда уже всё горит. А девочки в клубе заглядывают в свои даты заранее, за неделю-две, и просто обходят острые углы стороной.
+
+В этом месяце мы там не только смотрим периоды, но и учимся читать простые вещи в своей карте сами, чтобы понимать себя без паники. Кто хочет зайти к нам на 2027 год сразу со всеми четырьмя сферами и клубом - кнопка под этим видео, там сейчас самые выгодные условия</div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-head">
+        <b>Голосовое 1 · Кейс про деньги и точную дату (2-3 мин, тезисный план)</b>
+        <span class="script-tag">Основной канал · Ср</span>
+      </div>
+      <div class="script-body">1. Зацепка (15 сек): «Вчера переписывалась с клиенткой, которая чуть не влезла в крупный кредит прямо на самом тяжёлом для её карты аспекте - и хочу рассказать вам, почему дата решения иногда важнее самого решения»
+2. История (1 мин): Рассказать реальный случай из практики без имён (что человек хотел сделать, почему спешил, что показала карта/период, на сколько дней перенесли шаг)
+3. Разворот на читателя (45 сек): Почему общий гороскоп из ленты тут не спасёт - у каждого знака внутри месяца свои 3-4 ключевых окна, когда двери открываются, и 2-3 дня, когда лучше не рисковать
+4. Выход (20 сек): «Проверьте сначала свой текущий месяц бесплатно в нашем калькуляторе - ссылку оставляю под голосовым. А если хотите видеть весь 2027 год по деньгам или отношениям - там же можно открыть нужную сферу за 450 рублей»</div>
+    </div>
+
+    <h3 style="margin:28px 0 14px;color:var(--gold-light);">Для клуба «Секретная Астрологика»</h3>
+
+    <div class="script-card">
+      <div class="script-head">
+        <b>Кружочек 3 · Утренняя настройка на сложный день (40 сек)</b>
+        <span class="script-tag">Клуб · Ср</span>
+      </div>
+      <div class="script-body">Доброе утро, мои хорошие! Сегодня день, когда Луна и Сатурн могут давать ощущение «я ничего не успеваю и всё зря». Если с утра накрыло такое настроение - выдохните, это просто погода на небе, а не правда о вашей жизни.
+
+Сегодня идеальный день не для подвигов, а для спокойной рутины: разобрать один ящик, закрыть один мелкий хвост и лечь спать пораньше. Напишите в комментариях, что одно простое дело вы сегодня сделаете для себя без надрыва</div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-head">
+        <b>Голосовое 2 · Разбор недели и хорарный акцент (3-4 мин, тезисный план)</b>
+        <span class="script-tag">Клуб · Пн</span>
+      </div>
+      <div class="script-body">1. Приветствие (15 сек): «Привет, девочки! Рассказываю, как мы проживаем эту неделю, на что опираемся и какие два дня лучше поберечь»
+2. Точные окна недели (1.5 мин): Назвать конкретные дни для разговоров о деньгах/работе, дни для семьи и 1 день, когда лучше ничего не решать на эмоциях
+3. Напоминание про урок (45 сек): На что обратить внимание в теме урока этой недели («Сам себе астролог») и как применить это прямо сейчас
+4. Призыв к диалогу (30 сек): «Пишите в комментариях ваш главный вопрос на эту неделю - в четверг выберу один и разберу его в голосовом по хорару»</div>
+    </div>
+  </section>
+
+  <!-- БЛОК 4: ЗАГОЛОВКИ REELS -->
+  <section id="reels">
+    <h2>4. Заголовки Reels, ведущие в обновлённый лид-магнит</h2>
+    <p class="sec-sub">Адаптация проверенных конструкций из банка конкурентов (Корбань, Володина, @actpologia, Котова) под новый калькулятор <code>sekretnaya-2027</code>. Все варианты прошли шлюз качества (7-12 слов до скобки, одно слово КАПСОМ, скобка и двоеточие, открытая петля, ставка от риска/потери)</p>
+
+    <div class="hl-list">
+      <div class="hl-item">
+        <div class="hl-meta"><span>Деньги · 1 сфера 450 ₽</span><span>Донор: Володина (бюджет)</span></div>
+        <div class="hl-text">Этим 3 знакам в начале 2027 придётся ПЕРЕКРОИТЬ бюджет, пока не поздно (проверь себя):</div>
+        <div class="hl-cta">Мост в нейроописании: бесплатный расчёт текущего месяца + личный год по сфере «Деньги» в sekretnaya-2027</div>
+      </div>
+
+      <div class="hl-item">
+        <div class="hl-meta"><span>Деньги · Бытовая сцена</span><span>Донор: Володина (кошелёк)</span></div>
+        <div class="hl-text">Почему у этих 3 знаков деньги ИСЧЕЗАЮТ уже к середине месяца (объясню просто):</div>
+        <div class="hl-cta">Мост: открой 3 денежные даты своего месяца бесплатно и проверь закрытый 2027 год</div>
+      </div>
+
+      <div class="hl-item">
+        <div class="hl-meta"><span>Отношения · 1 сфера 450 ₽</span><span>Донор: @actpologia</span></div>
+        <div class="hl-text">Этим 3 знакам пора ПЕРЕСТАТЬ ждать, пока мужчина догадается сам (говорю как астролог):</div>
+        <div class="hl-cta">Мост: посмотри сценарий отношений на этот месяц бесплатно и весь 2027 в калькуляторе</div>
+      </div>
+
+      <div class="hl-item">
+        <div class="hl-meta"><span>Отношения · Повторяющийся сценарий</span><span>Донор: @actpologia</span></div>
+        <div class="hl-text">Почему эти 3 знака снова ВЫБИРАЮТ мужчин, с которыми тяжело (проверь свою дату):</div>
+        <div class="hl-cta">Мост: разбор текущего месяца по дате рождения бесплатно, 2027 год открывается в 1 клик</div>
+      </div>
+
+      <div class="hl-item">
+        <div class="hl-meta"><span>Характер и выгорание · Широкий охват</span><span>Донор: Корбань</span></div>
+        <div class="hl-text">Этим 4 знакам привычка ТЯНУТЬ всё на себе в 2027 выйдет боком (осторожно):</div>
+        <div class="hl-cta">Мост: узнай свои 3 дня передышки в этом месяце бесплатно по ссылке в шапке / кодовому слову</div>
+      </div>
+
+      <div class="hl-item">
+        <div class="hl-meta"><span>Характер · Спорная позиция</span><span>Донор: Корбань</span></div>
+        <div class="hl-text">Когда у этих 3 знаков кончается ТЕРПЕНИЕ, близкие прячутся первыми (проверь список):</div>
+        <div class="hl-cta">Мост: проверь свой текущий месяц в калькуляторе, чтобы не сорваться на близких</div>
+      </div>
+
+      <div class="hl-item">
+        <div class="hl-meta"><span>Решения и кредиты · Опасные даты</span><span>Донор: Котова (без магии)</span></div>
+        <div class="hl-text">Этим 4 знакам в январе опасно брать КРЕДИТЫ и давать в долг (астролог предупреждает):</div>
+        <div class="hl-cta">Мост: какие даты в этом месяце опасны для трат - проверь бесплатно в нашем расчёте</div>
+      </div>
+
+      <div class="hl-item">
+        <div class="hl-meta"><span>Карьера и перемены · 2027</span><span>Авторская гипотеза под лид-магнит</span></div>
+        <div class="hl-text">Этим 3 знакам старая работа в 2027 ПЕРЕКРОЕТ деньги и силы (пора проверять даты):</div>
+        <div class="hl-cta">Мост: бесплатный разбор сферы «Карьера» на месяц + личный год по дате рождения</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 5: ПЛАН НА ЯНВАРСКИЕ -->
+  <section id="january">
+    <h2>5. План на январские праздники: Карманный хорарный астролог</h2>
+    <p class="sec-sub">В январе запускаем второй источник выручки на той же аудитории: AI-помощник (скилл/бот) по хорарной астрологии на базе знаний и метода Ольги Прядко</p>
+
+    <div class="card gold" style="margin-bottom:20px;">
+      <h3>Что нужно подготовить и оплатить к январским</h3>
+      <div class="grid-2" style="margin-top:12px;">
+        <div>
+          <ul>
+            <li><b>Сервер №1 (РФ, по 152-ФЗ):</b> для базы пользователей, учёта остатка вопросов/подписок, бота и генерации PDF</li>
+            <li><b>Сервер №2 (зарубежный / прокси):</b> для стабильного и быстрого обращения к AI API без блокировок из РФ</li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li><b>Отдельный домен:</b> для веб-приложений, калькуляторов и API (на GitHub Pages коммерческие сервисы не держим)</li>
+            <li><b>Оплата консоли (Claude / Anthropic API):</b> пополнение баланса консоли, чтобы бот отвечал на хорарные вопросы в реальном времени</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge warn">Этап 1 · Инфраструктура</span>
+        <h3>Серверы и домен</h3>
+        <p>Аренда двух VPS, привязка домена, настройка SSL и пополнение API-консоли. Перенос базы расчётов на свой сервер</p>
+      </div>
+      <div class="card">
+        <span class="badge warn">Этап 2 · Мозги и метод</span>
+        <h3>Сборка скилла Ольги</h3>
+        <p>Загрузка правил хорарного метода Прядко (без гаданий и запугивания), тест на 15-20 реальных вопросах, сверка точности с Ольгой</p>
+      </div>
+      <div class="card">
+        <span class="badge warn">Этап 3 · Продажи и тест</span>
+        <h3>Воронка по подписке</h3>
+        <p>Утверждение тарифов (1 вопрос / пакет / подписка), подключение приёма оплат, первый запуск на тёплую базу клуба и через Reels</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 6: ЗАПРОС ОЛЬГЕ -->
+  <section id="olga-ask">
+    <h2>6. Что нужно запросить у Ольги прямо сейчас</h2>
+    <p class="sec-sub">Короткий список, чтобы не тормозить сборку бота и контента</p>
+
+    <div class="card">
+      <ol>
+        <li><b>Доступ к BotHelp:</b> логин/пароль или добавление в админку, чтобы собрать ветку <code>god27_...</code> в <code>@Zakritiy_MK_bot</code></li>
+        <li><b>Доступ в GetCourse:</b> права администратора, чтобы завести продукты 450 / 750 / 890 ₽ (и при необходимости 990 ₽) и связать оплату с автовыдачей PDF в боте</li>
+        <li><b>Настройки Tribute:</b> скрин настроек подписки клуба в <code>@tribute</code> - какая цена активна, включён ли бесплатный день (24 часа) и есть ли доступ к Webhook / API</li>
+        <li><b>Тексты годового разбора 2027:</b> подтвердить, пишет ли Ольга толкования по 4 сферам сама или берём за основу готовую структуру на её вычитку</li>
+        <li><b>Голосовые и кружочки на неделю:</b> надиктовать 2-3 кружочка и 2 голосовых по готовым текстам из раздела 3 выше</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Астрологика · Рабочая стратегия проекта · Декабрь 2026 - Январь 2027
+  </div>
+</footer>
+
+<script>
+  function openTab(evt, id) {
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+    evt.currentTarget.classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+</script>
+</body>
+</html>
